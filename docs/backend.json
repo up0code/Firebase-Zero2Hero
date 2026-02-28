@@ -1,0 +1,30 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Information about a user's learning journey and permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "isAdmin": { "type": "boolean", "description": "Whether the user has administrative privileges." },
+        "completedTasks": {
+          "type": "object",
+          "description": "Map of taskId to boolean status"
+        }
+      },
+      "required": ["uid"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores user profiles, their roadmap progress, and admin status."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 245 20% 98%;
+    --foreground: 245 50% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 245 50% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 245 50% 10%;
+    --primary: 245 50% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 96% 58%;
+    --secondary-foreground: 245 50% 10%;
+    --muted: 245 20% 92%;
+    --muted-foreground: 245 20% 40%;
+    --accent: 215 80% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 245 20% 88%;
+    --input: 245 20% 88%;
+    --ring: 245 50% 35%;
+    --radius: 2.5rem;
+  }
+  .dark {
+    --background: 245 20% 10%;
+    --foreground: 245 20% 95%;
+    --card: 245 20% 12%;
+    --card-foreground: 245 20% 95%;
+    --popover: 245 20% 10%;
+    --popover-foreground: 245 20% 95%;
+    --primary: 215 80% 60%;
+    --primary-foreground: 245 20% 10%;
+    --secondary: 45 96% 58%;
+    --secondary-foreground: 245 20% 10%;
+    --muted: 245 20% 18%;
+    --muted-foreground: 245 20% 65%;
+    --accent: 245 50% 35%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 245 20% 18%;
+    --input: 245 20% 18%;
+    --ring: 215 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.font-code {
+  font-family: 'Source Code Pro', monospace;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, hsl(245 50% 35%) 0%, hsl(245 20% 10%) 100%);
+}
+
+.shadow-hero {
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+}
+
+.rounded-hero {
+  border-radius: 2.5rem;
+}
+
+.card-radius {
+  @apply rounded-[2.5rem];
+}
